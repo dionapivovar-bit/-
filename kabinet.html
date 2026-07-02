@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Личный кабинет</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+   <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+<body>
+  <header class="bg-white shadow-sm mb-4 sticky top-0 z-50 transition-all duration-300">
+  <div class="container mx-auto flex justify-between items-center p-6">
+    <a href="index.html" class="text-4xl md:text-5xl font-extrabold tracking-wide select-none font-playfair">Отель "Элеон"</a>
+    <nav class="flex space-x-6 text-gray-700 font-medium hidden md:flex">
+      <a href="#about" class="hover:text-[var(--gold)] transition">О нас</a>
+      <a href="#gallery" class="hover:text-[var(--gold)] transition">Галерея</a>
+      <a href="#concept" class="hover:text-[var(--gold)] transition">Концепция</a>
+      <a href="#services" class="hover:text-[var(--gold)] transition">Услуги</a>
+      <a href="#faq" class="hover:text-[var(--gold)] transition">FAQ</a>
+      <a href="#contacts" class="hover:text-[var(--gold)] transition">Контакты</a>
+    </nav>
+    <div class="flex items-center space-x-4">
+      <button id="menuBtn" class="md:hidden p-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+             viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+<a href="catalog.html"
+   class="hidden md:inline-block border border-[var(--gold)] text-[var(--gold)] px-4 py-2 rounded-lg font-semibold hover:bg-[var(--gold)] hover:text-white transition">
+  Каталог номеров
+</a>
+<a href="kabinet.html"
+   class="hidden md:inline-block bg-white text-[var(--dark-blue)] px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition">
+  Личный кабинет
+</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="profile" data-aos="fade-up" data-aos-delay="100" aria-label="Профиль пользователя">
+    <h2>Профиль пользователя</h2>
+    <div class="profile__item">
+      <label for="profileName">ФИО:</label>
+      <span id="profileName">Негр Джекович Чернышович</span>
+    </div>
+    <div class="profile__item">
+      <label for="profilePhone">Номер телефона:</label>
+      <span id="profilePhone">+7 999 999-99-99</span>
+    </div>
+    <div class="profile__item">
+      <label for="profileEmail">E-mail:</label>
+      <span id="profileEmail">Negritos@mail.ru</span>
+    </div>
+  </section>
+  <section class="booking-history" data-aos="fade-up" data-aos-delay="200" aria-label="История бронирований">
+    <h2>История бронирований</h2>
+    <ul class="booking-list" role="list">
+      <li class="booking-item" tabindex="0">
+        <div class="booking-item__date">Дата бронирования: 12 мая 2025</div>
+        <div class="booking-item__room">Номер: Люкс</div>
+        <div class="booking-item__status status-confirmed">Статус: Подтверждено</div>
+      </li>
+      <li class="booking-item" tabindex="0">
+        <div class="booking-item__date">Дата бронирования: 5 апреля 2025</div>
+        <div class="booking-item__room">Номер: Двухместный номер</div>
+        <div class="booking-item__status status-cancelled">Статус: Отменено</div>
+      </li>
+      <li class="booking-item" tabindex="0">
+        <div class="booking-item__date">Дата бронирования: 20 марта 2025</div>
+        <div class="booking-item__room">Номер: Для семьи</div>
+        <div class="booking-item__status status-pending">Статус: В обработке</div>
+      </li>
+    </ul>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true
+  });
+</script>
+ <style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+  color: #333;
+  line-height: 1.6;
+}
+main {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+h2 {
+  color: #222;
+  font-weight: 600;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+.profile, .booking-history {
+  background: #f0f0f0;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 20px 25px;
+  margin-bottom: 40px;
+}
+.profile__item {
+  margin-bottom: 15px;
+  font-size: 1rem;
+  color: #444;
+}
+.profile__item label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #555;
+}
+.profile__item span {
+  display: inline-block;
+  padding: 8px 12px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  color: #222;
+  font-weight: 400;
+  user-select: text;
+}
+.booking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.booking-item {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.2s ease;
+}
+.booking-item:hover {
+  background-color: #f9f9f9;
+}
+.booking-item__date,
+.booking-item__room,
+.booking-item__status {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+.booking-item__date {
+  font-weight: 500;
+  color: #333;
+}
+.booking-item__room {
+  color: #555;
+}
+.booking-item__status {
+  font-weight: 600;
+}
+.status-confirmed {
+  color: #2a7a00;
+}
+.status-cancelled {
+  color: #cc2a2a;
+}
+.status-pending {
+  color: #b27b00;
+}
+@media (max-width: 600px) {
+  main {
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+}
+nav a:hover {
+  color: #0077cc;
+}
+.btn:hover {
+  background-color: #006bb3;
+  color: #fff;
+}
+ :root {
+      --gold: #D4AF37;
+      --dark-blue: #1b263b;
+      --light-bg: #f9f7f1;
+    }
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+    header {
+      transition: padding 0.3s, background-color 0.3s;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f9fafb;
+  color: #333;
+  line-height: 1.6;
+}
+h2 {
+  font-family: 'Inter', sans-serif;
+}
+section {
+  padding: 3rem 1rem;
+}
+h2 {
+  font-weight: 600;
+  color: #222;
+}
+.card {
+  background-color: #ffffffdd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+.card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+button, a {
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+}
+button:hover, a:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+.nav {
+  font-weight: 500;
+}
+#menuBtn svg {
+  transition: transform 0.3s ease;
+}
+#menuBtn:hover svg {
+  transform: rotate(90deg);
+}
+.grid img {
+  border-radius: 12px;
+  object-fit: cover;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+.faq-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #fff;
+  transition: background 0.3s;
+}
+.faq-item:hover {
+  background: #f3f4f6;/
+}
+#map iframe {
+  border-radius: 12px;
+}
+a.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.2s;
+}
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</body>
+</html>

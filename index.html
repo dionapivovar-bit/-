@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Отель "Элеон"</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[var(--light-bg)] text-[var(--dark-blue)] font-sans">
+<header class="bg-white shadow-sm mb-4 sticky top-0 z-50 transition-all duration-300">
+  <div class="container mx-auto flex justify-between items-center p-6">
+    <a href="index.html" class="text-4xl md:text-5xl font-extrabold tracking-wide select-none font-playfair">Отель "Элеон"</a>
+    <nav class="flex space-x-6 text-gray-700 font-medium hidden md:flex">
+      <a href="#about" class="hover:text-[var(--gold)] transition">О нас</a>
+      <a href="#gallery" class="hover:text-[var(--gold)] transition">Галерея</a>
+      <a href="#concept" class="hover:text-[var(--gold)] transition">Концепция</a>
+      <a href="#services" class="hover:text-[var(--gold)] transition">Услуги</a>
+      <a href="#faq" class="hover:text-[var(--gold)] transition">FAQ</a>
+      <a href="#contacts" class="hover:text-[var(--gold)] transition">Контакты</a>
+    </nav>
+    <div class="flex items-center space-x-4">
+      <button id="menuBtn" class="md:hidden p-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+             viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+<a href="catalog.html"
+   class="hidden md:inline-block border border-[var(--gold)] text-[var(--gold)] px-4 py-2 rounded-lg font-semibold hover:bg-[var(--gold)] hover:text-white transition">
+  Каталог номеров
+</a>
+<a href="kabinet.html"
+   class="hidden md:inline-block bg-white text-[var(--dark-blue)] px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition">
+  Личный кабинет
+</a>
+    </div>
+  </div>
+</header>
+<main class="max-w-7xl mx-auto p-4">
+  <section id="about" class="my-12 text-center" data-aos="fade-up">
+    <h2 class="text-4xl font-bold mb-4">О нашем отеле</h2>
+    <div class="flex justify-center mb-4">
+      <div class="flex text-[var(--gold)] text-xl">⭐️⭐️⭐️⭐️⭐️</div>
+    </div>
+    <p class="mb-2 text-lg">Расположен в центре города, рядом с достопримечательностями. Коллектив — команда профессионалов. Мы очень дружелюбный, любим все нации, даже Негров</p>
+    <p class="text-gray-600">ул. Победы, 7, Тольятти, Самарская обл.</p>
+  </section>
+  <section id="gallery" class="my-12" data-aos="fade-up">
+    <h2 class="text-4xl font-bold mb-6 text-center">Галерея</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <img src="https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/333288/6N5voAj5y37uN292xQSPig.jpg" class="w-full h-56 object-cover rounded-2xl shadow-lg hover:scale-105 transition-transform duration-300" alt="Номер 1"/>
+      <img src="https://static.wikia.nocookie.net/vselennayaku44/images/e/e6/ETpPEptSF4xVkeQ5vwoVg.jpg/revision/latest?cb=20200331102628&path-prefix=ru" class="w-full h-56 object-cover rounded-2xl shadow-lg hover:scale-105 transition-transform duration-300" alt="Номер 2"/>
+      <img src="https://travel247.ru/wp-content/uploads/2020/07/758a3389efb46e106c29158d84a48457_m.jpg" class="w-full h-56 object-cover rounded-2xl shadow-lg hover:scale-105 transition-transform duration-300" alt="Номер 3"/>
+    </div>
+  </section>
+  <section id="concept" class="my-12 text-center" data-aos="fade-up">
+    <h2 class="text-4xl font-bold mb-6">Концепция и преимущества</h2>
+    <p class="mx-auto max-w-2xl text-gray-700">
+      Наш отель сочетает уютную атмосферу и современное обслуживание. Мы делаем ваш отдых комфортным и незабываемым.
+    </p>
+  </section>
+  <section id="services" class="my-12" data-aos="fade-up">
+    <h2 class="text-4xl font-bold mb-6 text-center">Наши услуги</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
+        <img src="data:image/png;base64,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" class="mx-auto mb-4"/>
+        <h3 class="font-semibold mb-2 text-[var(--dark-blue)]">Бассейн</h3>
+        <p class="text-gray-600">Комфортабельный бассейн для отдыха и расслабления.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnyXAfZnDfyQdn8URKFP4CtRQhnHDZdpP-8g&s" class="mx-auto mb-4"/>
+        <h3 class="font-semibold mb-2 text-[var(--dark-blue)]">Ресторан</h3>
+        <p class="text-gray-600">Широкий выбор блюд от лучшего шеф-повара - Баринова.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
+        <img src="data:image/png;base64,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" class="mx-auto mb-4"/>
+        <h3 class="font-semibold mb-2 text-[var(--dark-blue)]">Фитнес-центр</h3>
+        <p class="text-gray-600">Современное оборудование для активных занятий.</p>
+      </div>
+    </div>
+  </section>
+    <section id="faq" class="my-12 px-4" data-aos="fade-up">    
+  <h2 class="text-4xl font-bold mb-6 text-center">Часто задаваемые вопросы</h2>
+  <div class="max-w-3xl mx-auto space-y-4">
+    <div class="border border-gray-200 rounded-lg p-4 transition hover:bg-gray-50">
+      <h3 class="font-semibold mb-2">Есть ли парковка на территории?</h3>
+      <p class="text-gray-700">Да, у отеля есть бесплатная парковка для гостей.</p>
+    </div>
+    <div class="border border-gray-200 rounded-lg p-4 transition hover:bg-gray-50">
+      <h3 class="font-semibold mb-2">Можно ли приехать с животными?</h3>
+      <p class="text-gray-700">Да, по предварительному согласованию допускается проживание с домашними животными.</p>
+    </div>
+    <div class="border border-gray-200 rounded-lg p-4 transition hover:bg-gray-50">
+      <h3 class="font-semibold mb-2">Как забронировать номер?</h3>
+      <p class="text-gray-700">Для бронирования используйте кнопку на странице или свяжитесь с нами по телефону или электронной почте.</p>
+    </div>
+  </div>
+</section>
+<section id="contacts" class="my-12 px-4" data-aos="fade-up">
+  <h2 class="text-4xl font-bold mb-6 text-center">Контакты</h2>
+  <div class="max-w-4xl mx-auto flex flex-col md:flex-row md:space-x-8">
+    <div class="mb-6 md:mb-0">
+      <h3 class="text-xl font-semibold mb-2">Наш адрес</h3>
+      <p>ул. Победы, 7, Тольятти, Самарская обл.</p>
+      <h3 class="text-xl font-semibold mb-2 mt-4">Телефон</h3>
+      <p><a href="tel:+79991234567" class="hover:text-[var(--gold)] transition">+7 (999) 999-99-99</a></p>
+      <h3 class="text-xl font-semibold mb-2 mt-4">Email</h3>
+      <p><a href="mailto:info@eleonhotel.ru" class="hover:text-[var(--gold)] transition">zvonit'negru@eleonhotel.ru</a></p>
+    </div>
+    <div class="w-full md:w-1/2 h-96 rounded-lg overflow-hidden shadow-lg" id="map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2371.503632036221!2d49.4298674!3d53.530921199999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x416878a53629512b%3A0x3b747c67734819dc!2z0YPQuy4g0J_QvtCx0LXQtNGLLCA3LCDQotC-0LvRjNGP0YLRgtC4LCDQodCw0LzQsNGA0YHQutCw0Y8g0L7QsdC7LiwgNDQ1MDA3!5e0!3m2!1sru!2sru!4v1765514707026!5m2!1sru!2sru"
+     width="600"
+      height="450"
+       style="border:0;"
+        allowfullscreen="" loading="lazy"
+         referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+  function openBooking(roomType) {
+    alert('Бронирование номера: ' + roomType);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const targetID = this.getAttribute('href').slice(1);
+      const target = document.getElementById(targetID);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --dark-blue: #1b263b;
+      --light-bg: #f9f7f1;
+    }
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+    header {
+      transition: padding 0.3s, background-color 0.3s;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f9fafb;
+  color: #333;
+  line-height: 1.6;
+}
+h2 {
+  font-family: 'Inter', sans-serif;
+}
+section {
+  padding: 3rem 1rem;
+}
+
+h2 {
+  font-weight: 600;
+  color: #222;
+}
+.card {
+  background-color: #ffffffdd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+.card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+button, a {
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+}
+button:hover, a:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+.nav {
+  font-weight: 500;
+}
+#menuBtn svg {
+  transition: transform 0.3s ease;
+}
+#menuBtn:hover svg {
+  transform: rotate(90deg);
+}
+.grid img {
+  border-radius: 12px;
+  object-fit: cover;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+.faq-item {
+  border: 1px solid #f5d899;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #fff;
+  transition: background 0.3s;
+}
+.faq-item:hover {
+  background: #f3f4f6;
+}
+#map iframe {
+  border-radius: 12px;
+}
+a.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.2s;
+}
+a.btn.primary {
+  background-color: #4f46e5; /* насыщенный синий/фиолетовый */
+  color: #fff;
+}
+a.btn.primary:hover {
+  background-color: #4338ca;
+  transform: translateY(-2px);
+}
+  </style>
+   <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+</body>
+</html>

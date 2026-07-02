@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Каталог номеров · Отель «Элеон»</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- кАЛЕНДАР -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/airbnb.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+  <header class="bg-white shadow-sm sticky top-0 z-50 transition-all duration-300">
+    <div class="container mx-auto flex justify-between items-center p-4 md:p-6">
+      <a href="index.html" class="text-3xl md:text-4xl font-extrabold tracking-wide select-none font-playfair text-[var(--dark-blue)]">Отель «Элеон»</a>
+      <nav class="hidden md:flex space-x-6 text-gray-700 font-medium">
+        <a href="#about" class="hover:text-[var(--gold)] transition">О нас</a>
+        <a href="#gallery" class="hover:text-[var(--gold)] transition">Галерея</a>
+        <a href="#concept" class="hover:text-[var(--gold)] transition">Концепция</a>
+        <a href="#services" class="hover:text-[var(--gold)] transition">Услуги</a>
+        <a href="#faq" class="hover:text-[var(--gold)] transition">FAQ</a>
+        <a href="#contacts" class="hover:text-[var(--gold)] transition">Контакты</a>
+      </nav>
+      <div class="flex items-center space-x-3">
+        <button id="menuBtn" class="md:hidden p-2">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+        <a href="catalog.html" class="hidden md:inline-block border border-[var(--gold)] text-[var(--gold)] px-4 py-2 rounded-lg font-semibold hover:bg-[var(--gold)] hover:text-white transition">Каталог номеров</a>
+        <a href="kabinet.html" class="hidden md:inline-block bg-white text-[var(--dark-blue)] px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition border">Личный кабинет</a>
+      </div>
+    </div>
+  </header>
+  <section id="catalog" class="max-w-7xl mx-auto px-4 py-10 my-8">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 font-playfair text-[var(--dark-blue)]">Выберите идеальный номер</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Карточка 1: Двухместный номер -->
+      <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden" data-room="double">
+        <!-- Галерея -->
+        <div class="room-gallery" id="gallery-double">
+          <div class="gallery-track" id="track-double">
+            <div class="gallery-slide"><img src="https://princeparkhotel.ru/upload/iblock/f28/f2859c6909c61fe17334060fc60c4859.jpg" alt="Двухместный номер - вид 1" /></div>
+            <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Двухместный номер - вид 2" /></div>
+            <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Двухместный номер - ванная" /></div>
+          </div>
+          <button class="gallery-btn gallery-prev" onclick="changeSlide('double', -1)">‹</button>
+          <button class="gallery-btn gallery-next" onclick="changeSlide('double', 1)">›</button>
+          <div class="gallery-dots" id="dots-double"></div>
+        </div>
+        
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2 text-[var(--dark-blue)]">Двухместный номер</h3>
+            <ul class="text-gray-600 text-sm list-disc list-inside mb-4 space-y-1">
+              <li>Кровать king-size, шкаф, телевизор</li>
+              <li>Wi-Fi, мини-бар, сейф, кондиционер</li>
+            </ul>
+          </div>
+          <!-- ВыборЫ дат -->
+          <div class="mb-3">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Даты проживания</label>
+            <input type="text" id="calendar-double" class="calendar-input" placeholder="Выберите даты" readonly>
+          </div>
+          <!-- Калькулятор -->
+          <div class="calculator-box">
+            <div class="flex justify-between items-center text-sm mb-2">
+              <span class="text-gray-600">Стоимость за ночь:</span>
+              <span class="font-bold text-lg">4 000 ₽</span>
+            </div>
+            <div class="flex justify-between items-center text-sm mb-1" id="nights-double">
+              <span>Ночей: <span id="nights-count-double" class="font-semibold">—</span></span>
+              <span class="text-xs text-gray-500">авторасчёт</span>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-gray-200 mt-2">
+              <span class="font-semibold text-gray-800">Итого:</span>
+              <span class="text-2xl font-bold text-[var(--dark-blue)]" id="total-double">0 ₽</span>
+            </div>
+          </div>
+          <button id="book-double" class="w-full bg-[var(--gold)] hover:bg-yellow-500 text-white py-2.5 px-4 rounded-lg font-semibold transition mt-3 disabled:opacity-50" onclick="openBooking('Двухместный номер')">
+            Забронировать
+          </button>
+        </div>
+      </div>
+
+      <!-- Карточка 2: Люкс -->
+      <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden" data-room="luxe">
+        <!-- Галерея -->
+          <div class="room-gallery" id="gallery-luxe">
+          <div class="gallery-track" id="track-luxe">
+            <div class="gallery-slide"><img src="https://hoteliernews.ru/wp-content/uploads/2020/04/le-grand-hotel-cannes.jpg" alt="Люкс - гостиная" /></div>
+            <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Люкс - спальня" /></div>
+            <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Люкс - ванная" /></div>
+          </div>
+          <button class="gallery-btn gallery-prev" onclick="changeSlide('luxe', -1)">‹</button>
+          <button class="gallery-btn gallery-next" onclick="changeSlide('luxe', 1)">›</button>
+          <div class="gallery-dots" id="dots-luxe"></div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2 text-[var(--dark-blue)]">Люкс</h3>
+            <ul class="text-gray-600 text-sm list-disc list-inside mb-4 space-y-1">
+              <li>Отдельная спальня, ванная, мини-кухня</li>
+              <li>Wi-Fi, ТВ, кондиционер, сейф, халаты</li>
+            </ul>
+          </div>
+          <!-- ВыборЫ дат -->
+          <div class="mb-3">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Даты проживания</label>
+            <input type="text" id="calendar-luxe" class="calendar-input" placeholder="Выберите даты" readonly>
+          </div>
+          <!-- Калькулятор -->
+          <div class="calculator-box">
+            <div class="flex justify-between items-center text-sm mb-2">
+              <span class="text-gray-600">Стоимость за ночь:</span>
+              <span class="font-bold text-lg">7 000 ₽</span>
+            </div>
+            <div class="flex justify-between items-center text-sm mb-1" id="nights-luxe">
+              <span>Ночей: <span id="nights-count-luxe" class="font-semibold">—</span></span>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-gray-200 mt-2">
+              <span class="font-semibold text-gray-800">Итого:</span>
+              <span class="text-2xl font-bold text-[var(--dark-blue)]" id="total-luxe">0 ₽</span>
+            </div>
+          </div>
+          <button id="book-luxe" class="w-full bg-[var(--gold)] hover:bg-yellow-500 text-white py-2.5 px-4 rounded-lg font-semibold transition mt-3 disabled:opacity-50" onclick="openBooking('Люкс')">
+            Забронировать
+          </button>
+        </div>
+      </div>
+
+      <!-- Карточка 3: Номер для семьи -->
+      <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden" data-room="family">
+        <!-- Галерея -->
+         <div class="room-gallery" id="gallery-family">
+          <div class="gallery-track" id="track-family">
+            <div class="gallery-slide"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5tKWYt9lY_0P8B1eEqR97cDajVe2DwatGgA&s" alt="Семейный номер" /></div>
+            <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Семейный - детская" /></div>
+            <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Семейный - гостиная" /></div>
+          </div>
+          <button class="gallery-btn gallery-prev" onclick="changeSlide('family', -1)">‹</button>
+          <button class="gallery-btn gallery-next" onclick="changeSlide('family', 1)">›</button>
+          <div class="gallery-dots" id="dots-family"></div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-2 text-[var(--dark-blue)]">Номер для семьи</h3>
+            <ul class="text-gray-600 text-sm list-disc list-inside mb-4 space-y-1">
+              <li>Две спальни, ванная, рабочая зона</li>
+              <li>Wi-Fi, телевизор, холодильник, микроволновая</li>
+            </ul>
+          </div>
+          <!-- ВыборЫ дат -->
+          <div class="mb-3">
+            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Даты проживания</label>
+            <input type="text" id="calendar-family" class="calendar-input" placeholder="Выберите даты" readonly>
+          </div>
+          <!-- Калькулятор -->
+          <div class="calculator-box">
+            <div class="flex justify-between items-center text-sm mb-2">
+              <span class="text-gray-600">Стоимость за ночь:</span>
+              <span class="font-bold text-lg">6 000 ₽</span>
+            </div>
+            <div class="flex justify-between items-center text-sm mb-1" id="nights-family">
+              <span>Ночей: <span id="nights-count-family" class="font-semibold">—</span></span>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-gray-200 mt-2">
+              <span class="font-semibold text-gray-800">Итого:</span>
+              <span class="text-2xl font-bold text-[var(--dark-blue)]" id="total-family">0 ₽</span>
+            </div>
+          </div>
+          <button id="book-family" class="w-full bg-[var(--gold)] hover:bg-yellow-500 text-white py-2.5 px-4 rounded-lg font-semibold transition mt-3 disabled:opacity-50" onclick="openBooking('Номер для семьи')">
+            Забронировать
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      const rooms = {
+        double: {
+          pricePerNight: 4000,
+          galleryId: 'gallery-double',
+          trackId: 'track-double',
+          dotsId: 'dots-double',
+          calendarInputId: 'calendar-double',
+          nightsSpanId: 'nights-count-double',
+          totalSpanId: 'total-double',
+          bookBtnId: 'book-double'
+        },
+        luxe: {
+          pricePerNight: 7000,
+          galleryId: 'gallery-luxe',
+          trackId: 'track-luxe',
+          dotsId: 'dots-luxe',
+          calendarInputId: 'calendar-luxe',
+          nightsSpanId: 'nights-count-luxe',
+          totalSpanId: 'total-luxe',
+          bookBtnId: 'book-luxe'
+        },
+        family: {
+          pricePerNight: 6000,
+          galleryId: 'gallery-family',
+          trackId: 'track-family',
+          dotsId: 'dots-family',
+          calendarInputId: 'calendar-family',
+          nightsSpanId: 'nights-count-family',
+          totalSpanId: 'total-family',
+          bookBtnId: 'book-family'
+        }
+      };
+      const galleryState = {
+        double: 0,
+        luxe: 0,
+        family: 0
+      };
+      function initDots(roomKey) {
+        const room = rooms[roomKey];
+        const track = document.getElementById(room.trackId);
+        if (!track) return;
+        const slides = track.children;
+        const dotsContainer = document.getElementById(room.dotsId);
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < slides.length; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'dot' + (i === 0 ? ' active' : '');
+          dot.dataset.index = i;
+          dot.addEventListener('click', (e) => {
+            const idx = parseInt(e.target.dataset.index, 10);
+            goToSlide(roomKey, idx);
+          });
+          dotsContainer.appendChild(dot);
+        }
+      }
+      window.changeSlide = function(roomKey, direction) {
+        const room = rooms[roomKey];
+        const track = document.getElementById(room.trackId);
+        if (!track) return;
+        const slides = track.children;
+        if (slides.length === 0) return;
+        let current = galleryState[roomKey];
+        let newIndex = current + direction;
+        if (newIndex < 0) newIndex = slides.length - 1;
+        if (newIndex >= slides.length) newIndex = 0;
+        goToSlide(roomKey, newIndex);
+      };
+      function goToSlide(roomKey, index) {
+        const room = rooms[roomKey];
+        const track = document.getElementById(room.trackId);
+        if (!track) return;
+        const slides = track.children;
+        if (index < 0 || index >= slides.length) return;
+        galleryState[roomKey] = index;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        const dots = document.querySelectorAll(`#${room.dotsId} .dot`);
+        dots.forEach((dot, i) => {
+          if (i === index) dot.classList.add('active');
+          else dot.classList.remove('active');
+        });
+      }
+      Object.keys(rooms).forEach(key => initDots(key));
+      const flatpickrInstances = {};
+      function calculateNightsAndUpdate(roomKey, dates) {
+        const room = rooms[roomKey];
+        const nightsSpan = document.getElementById(room.nightsSpanId);
+        const totalSpan = document.getElementById(room.totalSpanId);
+        const bookBtn = document.getElementById(room.bookBtnId);
+        if (!dates || dates.length !== 2) {
+          if (nightsSpan) nightsSpan.textContent = '—';
+          if (totalSpan) totalSpan.textContent = '0 ₽';
+          if (bookBtn) bookBtn.disabled = true;
+          return;
+        }
+        const [start, end] = dates;
+        const startDate = new Date(start);
+        const endDate = new Date(end);
+        const timeDiff = endDate.getTime() - startDate.getTime();
+        const nights = Math.round(timeDiff / (1000 * 3600 * 24));
+        if (nights <= 0) {
+          if (nightsSpan) nightsSpan.textContent = '0';
+          if (totalSpan) totalSpan.textContent = '0 ₽';
+          if (bookBtn) bookBtn.disabled = true;
+          return;
+        }
+        const total = nights * room.pricePerNight;
+        if (nightsSpan) nightsSpan.textContent = nights;
+        if (totalSpan) totalSpan.textContent = total.toLocaleString('ru-RU') + ' ₽';
+        if (bookBtn) bookBtn.disabled = false;
+      }
+      Object.keys(rooms).forEach(key => {
+        const room = rooms[key];
+        const input = document.getElementById(room.calendarInputId);
+        if (!input) return;
+        const fp = flatpickr(input, {
+          mode: "range",
+          dateFormat: "d.m.Y",
+          locale: "ru",
+          minDate: "today",
+          disableMobile: true,
+          monthSelectorType: "static",
+          onClose: function(selectedDates, dateStr, instance) {
+            if (selectedDates.length === 2) {
+              calculateNightsAndUpdate(key, selectedDates);
+            } else if (selectedDates.length === 0) {
+              calculateNightsAndUpdate(key, null);
+            }
+          },
+          onChange: function(selectedDates, dateStr, instance) {
+            if (selectedDates.length === 2) {
+              calculateNightsAndUpdate(key, selectedDates);
+            } else {
+              const nightsSpan = document.getElementById(room.nightsSpanId);
+              const totalSpan = document.getElementById(room.totalSpanId);
+              if (nightsSpan) nightsSpan.textContent = '—';
+              if (totalSpan) totalSpan.textContent = '0 ₽';
+              document.getElementById(room.bookBtnId).disabled = true;
+            }
+          }
+        });
+        flatpickrInstances[key] = fp;
+        const btn = document.getElementById(room.bookBtnId);
+        if (btn) btn.disabled = true;
+      });
+      window.openBooking = function(roomType) {
+        let roomKey = null;
+        if (roomType.includes('Двухместный')) roomKey = 'double';
+        else if (roomType.includes('Люкс')) roomKey = 'luxe';
+        else if (roomType.includes('семьи') || roomType.includes('Семейный')) roomKey = 'family';
+        
+        if (roomKey && flatpickrInstances[roomKey]) {
+          const selected = flatpickrInstances[roomKey].selectedDates;
+          if (selected.length === 2) {
+            const nights = Math.round((selected[1] - selected[0]) / (1000*3600*24));
+            const total = nights * rooms[roomKey].pricePerNight;
+            alert(`Бронирование: ${roomType}\nДаты: ${flatpickrInstances[roomKey].input.value}\nНочей: ${nights}\nСумма: ${total.toLocaleString('ru-RU')} ₽`);
+            return;
+          }
+        }
+        alert('Пожалуйста, выберите даты проживания для расчёта.');
+      };
+      const menuBtn = document.getElementById('menuBtn');
+      if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+          alert('Мобильное меню (демо)');
+        });
+      }
+      Object.keys(galleryState).forEach(key => goToSlide(key, 0));
+    })();
+  </script>
+    <style>
+    .room-gallery {
+      border-radius: 1rem 1rem 0 0;
+    }
+    .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange {
+      background: var(--gold) !important;
+      border-color: var(--gold) !important;
+    }
+    .flatpickr-day.inRange {
+      background: rgba(212,175,55,0.2) !important;
+      border-color: transparent;
+    }
+    button:disabled {
+      background-color: #cbd5e1 !important;
+      color: #64748b !important;
+      box-shadow: none;
+    }
+    :root {
+      --gold: #D4AF37;
+      --dark-blue: #1b263b;
+      --light-bg: #f9f7f1;
+      --text-main: #1f2937;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafb;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+    header {
+      transition: padding 0.3s, background-color 0.3s;
+    }
+    /* Галерея внутри карточки */
+    .room-gallery {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      border-radius: 1rem 1rem 0 0;
+      background: #e5e7eb;
+    }
+    .gallery-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.4s ease;
+    }
+    .gallery-slide {
+      min-width: 100%;
+      height: 100%;
+    }
+    .gallery-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(4px);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #1e293b;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: all 0.2s;
+      z-index: 10;
+      line-height: 1;
+    }
+    .gallery-btn:hover {
+      background: white;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+    .gallery-prev {
+      left: 0.75rem;
+    }
+    .gallery-next {
+      right: 0.75rem;
+    }
+    .gallery-dots {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.4rem;
+      z-index: 10;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(2px);
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .dot.active {
+      background: white;
+      transform: scale(1.3);
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+    }
+    /* Календарь */
+    .flatpickr-calendar {
+      font-family: 'Inter', sans-serif;
+      border-radius: 1rem;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.15);
+    }
+    .calendar-input {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.6rem 1rem;
+      font-size: 0.95rem;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .calendar-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+    }
+    /* Калькулятор */
+    .calculator-box {
+      background: #f8fafc;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      margin-top: 1rem;
+      border: 1px solid #e9eef3;
+    }
+    .price-highlight {
+      font-weight: 700;
+      color: var(--dark-blue);
+    }
+    button:disabled {
+      opacity: 0.6;
+      pointer-events: none;
+      background: #cbd5e1;
+      border-color: #cbd5e1;
+    }
+    @media (max-width: 640px) {
+      .room-gallery {
+        height: 220px;
+      }
+    }
+  </style>
+</body>
+</html>
